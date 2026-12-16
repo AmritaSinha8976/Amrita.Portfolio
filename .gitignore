@@ -4,4 +4,5 @@ __pycache__/
 .DS_Store
 .env
 *.sqlite3
+dist/
 Amrita_Sinha_Resume - NEW.pdf

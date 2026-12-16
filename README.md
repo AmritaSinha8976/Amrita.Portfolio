@@ -23,3 +23,7 @@ Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in your browser.
 - `logo/` — source resume and logo files
 
 The included Django settings are for local development; configure production settings before deploying.
+
+## Cloudflare deployment
+
+Cloudflare builds the portfolio as a static site: `scripts/build_static.py` renders the Django template to `dist/index.html` and copies the assets to `dist/static`. Wrangler deploys the `dist/` directory using `wrangler.jsonc`.
