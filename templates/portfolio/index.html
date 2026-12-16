@@ -1,0 +1,149 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ name }} · {{ role }}</title>
+<meta name="description" content="{{ about }}">
+<link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#top">{{ name }}</a>
+  <nav aria-label="Main navigation">
+    <a href="#about">About</a><a href="#work">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="hero-main">
+    <p class="eyebrow">{{ role }}</p>
+    <div class="stack">
+      <h1 class="big">Amrita<br>Sinha</h1>
+      <div class="lens" aria-hidden="true">
+        <div class="big inv">Builds.<br>Ships.</div>
+      </div>
+    </div>
+    <p class="tag">I build web and mobile products with Python, Django, Node.js and Java.</p>
+    <div class="hero-actions">
+      <a class="resume-btn" href="{% static 'portfolio/Amrita_Sinha_Resume.pdf' %}" download="Amrita_Sinha_Resume.pdf">Download resume <span aria-hidden="true">↓</span></a>
+      <a class="text-link" href="#projects">View projects</a>
+    </div>
+    <p class="hint">Move your cursor over my name.</p>
+  </div>
+  <aside class="hero-aside">
+    <p class="aside-label">Currently</p>
+    <h2>{{ experience.0.title }}</h2>
+    <p class="aside-org">{{ experience.0.org }}</p>
+    <p class="aside-detail">{{ experience.0.points.0 }}</p>
+    <div class="tech-list">
+      {% for skill in skills.Backend %}<span>{{ skill }}</span>{% endfor %}
+    </div>
+  </aside>
+</section>
+
+<section class="about wrap" id="about">
+  <h2 class="section-title">About</h2>
+  <p class="lead">{{ about }}</p>
+  <div class="facts">
+    {% for n, l in facts %}<div class="fact"><b>{{ n }}</b><span>{{ l }}</span></div>{% endfor %}
+  </div>
+</section>
+
+<section class="wrap" id="work">
+  <h2 class="section-title">Experience</h2>
+  <ol class="timeline">
+    {% for e in experience %}
+    <li>
+      <time>{{ e.when }}</time>
+      <article class="job-card">
+        <div class="job-heading">
+          <div>
+            <h3>{{ e.title }} {% if forloop.first %}<span class="current-badge">Current</span>{% endif %}</h3>
+            <p class="job-org">{{ e.org }}</p>
+          </div>
+        </div>
+        <ul>{% for p in e.points %}<li>{{ p }}</li>{% endfor %}</ul>
+      </article>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="wrap" id="skills">
+  <h2 class="section-title">Skills</h2>
+  <div class="skillgrid">
+    {% for group, items in skills.items %}
+    <div class="skill-group">
+      <h3>{{ group }}</h3>
+      <p>{% for s in items %}{{ s }}{% if not forloop.last %}<span aria-hidden="true"> · </span>{% endif %}{% endfor %}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap" id="projects">
+  <h2 class="section-title">Selected projects</h2>
+  <div class="projects">
+    {% for p in projects %}
+    <article>
+      <span class="project-art" aria-hidden="true">
+        {% if p.art == "devices" %}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="2.5" width="11" height="19" rx="1.5"/><path d="M7 5h3M8 18.5h1"/>
+          <rect x="15" y="7" width="7" height="11" rx="1"/><path d="M17 9h3M17 12h3M17 15h2"/>
+        </svg>
+        {% elif p.art == "qr" %}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/>
+          <path d="M6 6h2v2H6zM16 6h2v2h-2zM6 16h2v2H6zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/>
+        </svg>
+        {% elif p.art == "browser" %}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="3.5" width="19" height="17" rx="1.5"/><path d="M2.5 8h19M6 5.8h.1M8.5 5.8h.1M11 5.8h.1"/>
+          <path d="M7 12h10M7 15h7"/>
+        </svg>
+        {% else %}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-32 12 12)"/>
+          <circle cx="5" cy="7" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+        {% endif %}
+      </span>
+      <h3>{{ p.name }}</h3><p>{{ p.text }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap edu">
+  <h2 class="section-title">Education</h2>
+  <div class="education-list">
+    {% for e in education %}
+    <article class="edu-entry">
+      <img src="{% static e.logo %}" alt="" loading="lazy">
+      <div>
+        <p class="edu-level">{{ e.level }}</p>
+        <h3>{{ e.school }}</h3>
+        <p class="edu-year">{{ e.when }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap contact" id="contact">
+  <h2 class="section-title">Get in touch</h2>
+  <div class="contact-links">
+    <a href="mailto:{{ email }}">{{ email }}</a>
+    <a href="{{ github }}" target="_blank" rel="noopener">GitHub</a>
+    <a href="{{ linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+</main>
+<footer><span>© {% now "Y" %} {{ name }}</span><a href="#top">Back to top ↑</a></footer>
+<script src="{% static 'portfolio/js/main.js' %}"></script>
+</body>
+</html>

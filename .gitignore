@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+*.sqlite3
+Amrita_Sinha_Resume - NEW.pdf
